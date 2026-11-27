@@ -1,4 +1,11 @@
 # Smt. Chandibhai Himathmal Mansukhani College (CHM College)
+
+<!-- portfolio-summary:start -->
+## Project overview
+**About:** Responsive college website and student-facing information experience.
+**Live site:** [Open project](https://satnamsinghvohra20-art.github.io/My-college-website/)
+<!-- portfolio-summary:end -->
+
 ## Enterprise Digital Campus & Management Ecosystem (Next-Gen Edition)
 ### A Unified Student-Faculty Self-Service ERP Suite & Academic Intelligence Operating System
 
