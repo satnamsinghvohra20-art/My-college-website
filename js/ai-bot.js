@@ -566,7 +566,7 @@
       }
       const msg = document.createElement('div');
       msg.className = `bot-msg ${sender}`;
-      msg.innerHTML = processedHtml;
+      if (sender === 'bot') msg.innerHTML = processedHtml; else msg.textContent = htmlContent;
       msgContainer.appendChild(msg);
       msgContainer.scrollTop = msgContainer.scrollHeight;
 

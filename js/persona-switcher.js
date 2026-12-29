@@ -429,10 +429,10 @@
 
       <!-- Quick Launch Bar -->
       <div class="chm-hud-quick-bar">
-        <a href="${getResolvedUrl(\'pitch-deck.html\')}" class="chm-hud-quick-btn btn-gold-action">
+        <a href="${getResolvedUrl('pitch-deck.html')}" class="chm-hud-quick-btn btn-gold-action">
           <i class="fas fa-presentation"></i> Boardroom Deck
         </a>
-        <a href="PROPOSAL.md" class="chm-hud-quick-btn btn-outline-action" target="_blank">
+        <a href="${location.pathname.includes('/pages/')?'../':''}docs/PROPOSAL.md" class="chm-hud-quick-btn btn-outline-action" target="_blank">
           <i class="fas fa-file-contract"></i> Proposal (ROI)
         </a>
       </div>
@@ -477,7 +477,7 @@
     active.links.forEach(link => {
       const a = document.createElement('a');
       a.className = 'chm-hud-link';
-      a.href = link.url;
+      a.href = link.url === "PROPOSAL.md" ? (location.pathname.includes("/pages/") ? "../" : "") + "docs/PROPOSAL.md" : getResolvedUrl(link.url);
       a.textContent = link.label;
       linksEl.appendChild(a);
     });

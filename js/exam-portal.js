@@ -48,8 +48,13 @@
     if (!resultBox) return;
 
     const prn = prnInput ? prnInput.value.trim() : '';
-    // Default fallback to first student if not found for seamless demo
-    const record = RESULTS_DB[prn] || RESULTS_DB['2024016400329104'];
+    const record = Object.values(RESULTS_DB).find(entry => entry.seat === prn.toUpperCase()) ||
+      (Object.hasOwn(RESULTS_DB, prn) ? RESULTS_DB[prn] : null);
+    if (!record) {
+      resultBox.setAttribute('role', 'status');
+      resultBox.textContent = 'No matching sample result. Check the PRN or seat number and try again.';
+      return;
+    }
 
     let totalCp = 0;
     let totalCredits = 0;
@@ -108,7 +113,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #cbd5e1; padding-top: 1rem;">
           <div style="font-size: 0.75rem; color: #64748b;">
             University of Mumbai Examination Authority & Controller of Exams, Smt. CHM College.<br>
-            Note: This provisional marksheet is verified electronically and valid for provisional admissions.
+            Sample marksheet only. Not valid for admission.
           </div>
           <button onclick="window.print()" class="btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">
             🖨️ Print Marksheet

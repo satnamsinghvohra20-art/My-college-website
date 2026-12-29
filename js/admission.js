@@ -94,10 +94,10 @@
         <span style="color: var(--chm-emerald);">${roundExpected}</span>
       </div>
       <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="admission.html?course=${courseKey}" class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+        <a href="pages/admission.html?course=${courseKey}" class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
           Proceed to Digital Application →
         </a>
-        <a href="fee-payment.html" class="btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--text-primary); border-color: var(--border-strong);">
+        <a href="pages/fee-payment.html" class="btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--text-primary); border-color: var(--border-strong);">
           View Fee Structure
         </a>
       </div>
@@ -108,6 +108,14 @@
 
   // 4-Step Admission Application Wizard Handlers
   window.initAdmissionWizard = function () {
+    const courseSelect=document.getElementById('app-course');
+    const courseKey=new URLSearchParams(location.search).get('course');
+    if(courseSelect){
+      courseSelect.add(new Option('B.Sc Computer Science'));
+      courseSelect.add(new Option('FYJC Arts (11th Standard)'));
+      const index=['bsc-it','bms','baf','bbi','bammc','bcom','bsc','ba','jc-sci','jc-com','bsc-cs','jc-arts'].indexOf(courseKey);
+      if(index>=0)courseSelect.selectedIndex=index;
+    }
     const nextBtns = document.querySelectorAll('.wizard-next');
     const prevBtns = document.querySelectorAll('.wizard-prev');
     const steps = document.querySelectorAll('.wizard-step');
@@ -132,16 +140,23 @@
       const target = document.getElementById(`step-${stepNumber}`);
       if (target) target.classList.add('active');
       currentStep = stepNumber;
-      window.scrollTo({ top: 300, behavior: 'smooth' });
+      target?.scrollIntoView({block:'start'});
     }
 
     nextBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         // Quick validate current step inputs
-        const currentInputs = document.querySelectorAll(`#step-${currentStep} input[required], #step-${currentStep} select[required]`);
+        const quota = document.getElementById('app-category');
+        const extra = document.getElementById('doc-3');
+        if (extra) extra.required = quota.value !== 'Open General';
+        const currentInputs = document.querySelectorAll(`#step-${currentStep} input, #step-${currentStep} select[required]`);
         let valid = true;
         currentInputs.forEach(input => {
-          if (!input.value.trim()) {
+          if(input.type==='file'){
+            const file=input.files[0];
+            input.setCustomValidity(file && (file.size>2097152 || !file.size || !/\.(pdf|jpe?g|png)$/i.test(file.name))?'Choose a PDF, JPEG or PNG up to 2 MB.':'');
+          }
+          if (!input.checkValidity() || (input.required && !input.value.trim())) {
             valid = false;
             input.style.borderColor = '#dc2626';
           } else {
@@ -150,7 +165,7 @@
         });
 
         if (!valid) {
-          alert('Please complete all required fields before proceeding to the next step.');
+          [...currentInputs].find(el=>!el.checkValidity()||(el.required&&!el.value.trim()))?.reportValidity();
           return;
         }
 
@@ -188,32 +203,29 @@
               <h3 style="color: #145a32; font-family: var(--font-display); margin-bottom: 4px;">SMT. CHANDIBAI HIMATHMAL MANSUKHANI COLLEGE</h3>
               <p style="font-size: 0.8rem; color: #64748b;">Opp. Ulhasnagar Railway Station, Ulhasnagar-421003 | Re-Accredited 'A' Grade by NAAC</p>
               <div style="display:inline-block; margin-top:8px; background: #dcfce7; color: #166534; font-weight:800; font-size:0.85rem; padding: 4px 12px; border-radius: 20px;">
-                PROVISIONAL ADMISSION ACKNOWLEDGMENT 2026-27
+                SAMPLE APPLICATION 2026-27
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.9rem; margin-bottom: 1.5rem;">
               <div><strong>Application No:</strong> <span style="color: #145a32; font-family: monospace; font-size: 1.05rem;">${appNumber}</span></div>
               <div><strong>Date of Submission:</strong> <span>${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
-              <div><strong>Candidate Name:</strong> <span>${name}</span></div>
+              <div><strong>Candidate Name:</strong> <span>${name.replaceAll('&','&amp;').replaceAll('<','&lt;')}</span></div>
               <div><strong>Program Applied:</strong> <span style="font-weight:700; color:#b45309;">${course}</span></div>
               <div><strong>Category:</strong> <span>${category}</span></div>
               <div><strong>Qualifying Marks:</strong> <span>${percentage}%</span></div>
-              <div><strong>Contact Mobile:</strong> <span>${phone}</span></div>
-              <div><strong>Email:</strong> <span>${email}</span></div>
+              <div><strong>Contact Mobile:</strong> <span>${phone.replaceAll('&','&amp;').replaceAll('<','&lt;')}</span></div>
+              <div><strong>Email:</strong> <span>${email.replaceAll('&','&amp;').replaceAll('<','&lt;')}</span></div>
             </div>
 
             <div style="background: #f8fafc; border-left: 4px solid var(--chm-gold); padding: 1rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1.5rem;">
-              <strong>Important Next Step:</strong> Please report to the CHM College Central Auditorium on <strong>16th June 2026 at 10:30 AM</strong> with 2 self-attested sets of HSC marksheets, Leaving Certificate, and this printed acknowledgment slip for physical document verification.
-            </div>
+              This draft stays on your device. Contact admissions for official submission.</div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #cbd5e1; padding-top: 1rem;">
               <div style="font-size: 0.75rem; color: #64748b;">
-                Digitally verified by CHM Admission Management System<br>
-                Security Hash: SHA256-${Math.random().toString(36).substring(2, 12).toUpperCase()}
-              </div>
+                Sample only · Not an admission confirmation</div>
               <button onclick="window.print()" class="btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;">
-                🖨️ Print Official Slip
+                🖨️ Print sample
               </button>
             </div>
           </div>

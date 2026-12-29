@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/campus.css">
+<script defer src="js/campus.js"></script>
+<script defer src="js/service-actions.js"></script>
 </head>
 <body>
 
@@ -161,7 +164,7 @@
             <li class="dropdown-item"><a href="#calculator">Smart Cutoff Predictor</a></li>
             <li class="dropdown-item"><a href="pages/fee-payment.html">Online Fee Payment & Receipt</a></li>
             <li class="dropdown-item"><a href="#merit-lists">Merit Lists & Instructions</a></li>
-            <li class="dropdown-item"><a href="#prospectus">Download Prospectus 2026-27</a></li>
+            <li class="dropdown-item"><a href="#prospectus">Programme guide 2026-27</a></li>
           </ul>
         </li>
 
@@ -488,12 +491,12 @@
         <div id="merit-lists" style="background: var(--bg-alt); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-light);">
           <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">📋 Merit Lists 2026-27</strong>
           <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">View University 1st, 2nd & 3rd Round Merit Cutoffs.</p>
-          <a href="pages/admission.html#merit" class="service-action-link" style="font-size: 0.82rem;">Download Merit PDF →</a>
+          <a href="pages/admission.html#merit" class="service-action-link" style="font-size: 0.82rem;">Merit list information →</a>
         </div>
         <div id="prospectus" style="background: var(--bg-alt); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-light);">
           <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">📖 Official Prospectus</strong>
           <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Detailed syllabus, fee structure & ordinance rules.</p>
-          <a href="javascript:void(0)" onclick="alert('Downloading CHM College Prospectus 2026-27 (PDF)...')" class="service-action-link" style="font-size: 0.82rem;">Download Prospectus (PDF) →</a>
+          <a href="javascript:void(0)" onclick="alert('Downloading CHM College Prospectus 2026-27 (PDF)...')" class="service-action-link" style="font-size: 0.82rem;">Programme guide (PDF) →</a>
         </div>
         <div id="academic-calendar" style="background: var(--bg-alt); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-light);">
           <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">🗓️ Academic Calendar</strong>
@@ -758,7 +761,7 @@
               <li>✓ <strong style="color: var(--text-primary);">IQAC & NAAC Quality Assurance Room</strong></li>
               <li>✓ <strong style="color: var(--text-primary);">Staff Room with 150+ Workstations</strong></li>
             </ul>
-            <button type="button" onclick="alert('Viewing Virtual 360 tour of Heritage Administrative Wing')" class="btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">
+            <button type="button" onclick="location.href='pages/campus-tour.html'" class="btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">
               🔭 Explore Virtual 360° Panorama
             </button>
           </div>
@@ -836,17 +839,17 @@
             Online Grievance Redressal & Anti-Ragging Cell
           </h2>
           <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
-            Smt. CHM College adheres strictly to UGC anti-ragging mandates and guarantees zero tolerance. Students can file confidential or anonymous grievances directly to the Principal's Cell.
+            To report an incident, use official college channels. This sample form cannot deliver a complaint.
           </p>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; color: var(--text-secondary);">
-            <li>🔒 <strong>End-to-End Encrypted:</strong> Accessible only to Committee Members</li>
-            <li>🎫 <strong>Tracking Token:</strong> Monitor resolution progress online</li>
+            <li>Use sample details only. No report is sent.</li>
+            <li>🎫 <strong>Tracking Token:</strong> <a href="pages/grievance.html#track">View sample docket</a></li>
             <li>📞 <strong>National Toll-Free Anti-Ragging:</strong> 1800-180-5522</li>
           </ul>
         </div>
 
         <form onsubmit="submitGrievance(event)" style="background: var(--bg-surface-elevated); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
-          <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Lodge Confidential Grievance</h4>
+          <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Example grievance form</h4>
           <div class="form-group" style="margin-bottom: 1rem;">
             <label for="grv-name">Your Name (Leave blank for Anonymous)</label>
             <input type="text" id="grv-name" class="form-control" placeholder="Optional - Anonymous submission allowed">
@@ -866,7 +869,7 @@
             <textarea id="grv-details" class="form-control" rows="3" placeholder="Please describe the concern with dates or relevant details..." required></textarea>
           </div>
           <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-            Submit Confidential Grievance 🛡️
+            Create demo reference
           </button>
           <div id="grv-status-display"></div>
         </form>
@@ -911,12 +914,12 @@
         <div>
           <h4 class="footer-col-title">Mandatory NAAC / RTI</h4>
           <ul class="footer-links">
-            <li><a href="#">NAAC SSR Documents</a></li>
-            <li><a href="#">AQAR Annual Reports</a></li>
-            <li><a href="#">NIRF Ranking Submission</a></li>
-            <li><a href="#">IQAC Minutes & ATR</a></li>
-            <li><a href="#">Student Satisfaction Survey</a></li>
-            <li><a href="#">RTI Statutory Declaration</a></li>
+            <li><a href="pages/naac-iqac.html">NAAC SSR Documents</a></li>
+            <li><a href="pages/naac-iqac.html">AQAR Annual Reports</a></li>
+            <li><a href="pages/naac-iqac.html">NIRF Ranking Submission</a></li>
+            <li><a href="pages/naac-iqac.html">IQAC Minutes & ATR</a></li>
+            <li><a href="pages/grievance.html">Student feedback</a></li>
+            <li><a href="pages/governance.html">RTI Statutory Declaration</a></li>
           </ul>
         </div>
 

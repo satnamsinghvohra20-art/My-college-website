@@ -37,7 +37,8 @@
 
     if (idInput && idInput.value.trim()) {
       const q = idInput.value.trim();
-      student = STUDENT_RECORDS[q];
+      student = Object.values(STUDENT_RECORDS).find(s => s.prn === q) || (Object.hasOwn(STUDENT_RECORDS,q) ? STUDENT_RECORDS[q] : null);
+      if(!student){feeDisplay.textContent='No matching sample student. Clear the ID to estimate fees by course.';return;}
       if (student) {
         selectedCourseKey = student.course;
       }
@@ -100,45 +101,26 @@
             </label>
           </div>
 
-          <div id="upi-qr-box" style="text-align: center; padding: 1rem; background: #ffffff; border-radius: 8px; max-width: 300px; margin: 0 auto; color: #000; box-shadow: var(--shadow-sm);">
-            <div style="font-size: 0.85rem; font-weight: 700; color: #145a32; margin-bottom: 0.5rem;">Scan & Pay with any UPI App</div>
-            <svg style="width: 170px; height: 170px; margin: 0 auto; display:block;" viewBox="0 0 100 100">
-              <rect width="100" height="100" fill="#ffffff" />
-              <!-- QR Patterns -->
-              <rect x="10" y="10" width="25" height="25" fill="#000" />
-              <rect x="15" y="15" width="15" height="15" fill="#fff" />
-              <rect x="18" y="18" width="9" height="9" fill="#000" />
-              
-              <rect x="65" y="10" width="25" height="25" fill="#000" />
-              <rect x="70" y="15" width="15" height="15" fill="#fff" />
-              <rect x="73" y="18" width="9" height="9" fill="#000" />
-
-              <rect x="10" y="65" width="25" height="25" fill="#000" />
-              <rect x="15" y="70" width="15" height="15" fill="#fff" />
-              <rect x="18" y="73" width="9" height="9" fill="#000" />
-
-              <rect x="45" y="15" width="10" height="10" fill="#000" />
-              <rect x="42" y="35" width="16" height="30" fill="#145a32" />
-              <rect x="65" y="55" width="20" height="35" fill="#000" />
-              <rect x="25" y="45" width="12" height="12" fill="#000" />
-            </svg>
-            <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.5rem;">UPI ID: chmcollege.hsnc@sbi</div>
-          </div>
+          <p id="method-info">Sample UPI payment. No money will be transferred.</p>
         </div>
 
         <div style="text-align: center;">
           <button onclick="simulatePaymentSuccess('${studentName}', '${fee.name}', ${fee.total}, '${rollNo}', '${prn}')" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.05rem;">
-            Simulate Instant Payment & Generate Official Receipt 🚀
+            Create sample receipt
           </button>
         </div>
       </div>
     `;
 
+    feeDisplay.querySelectorAll('input[name="pay-method"]').forEach(radio=>radio.onchange=()=>{
+      document.getElementById('method-info').textContent = radio.parentElement.innerText.trim()+' · Simulation only. No money will be transferred.';
+    });
     feeDisplay.scrollIntoView({ behavior: 'smooth' });
   };
 
   window.simulatePaymentSuccess = function (studentName, courseName, totalAmount, rollNo, prn) {
     const feeDisplay = document.getElementById('fee-details-card');
+    const method = document.querySelector('input[name="pay-method"]:checked').parentElement.innerText.trim();
     const receiptId = 'CHM-REC-' + Math.floor(100000 + Math.random() * 900000);
     const txnId = 'TXN' + Date.now().toString().substring(3);
     const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -149,7 +131,7 @@
         id: receiptId,
         type: courseName,
         amount: totalAmount,
-        mode: 'Online UPI Instant',
+        mode: method,
         certHash: txnId
       });
     }
@@ -167,16 +149,16 @@
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span style="font-size: 2rem;">✅</span>
             <div>
-              <h4 style="color: #065f46; margin:0;">Payment Confirmed Successfully!</h4>
+              <h4 style="color: #065f46; margin:0;">Demo receipt generated · No money transferred</h4>
               <p style="color: #047857; font-size: 0.85rem; margin:0;">Receipt No: <strong>${receiptId}</strong> | Txn: <strong>${txnId}</strong></p>
             </div>
           </div>
           <div style="display: flex; gap: 8px;">
             <a href="${verifyUrl}" target="_blank" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
-              <i class="fa fa-shield-alt"></i> Verify Online
+              <i class="fa fa-shield-alt"></i> Check local record
             </a>
             <button onclick="window.print()" class="btn btn-primary" style="background: #059669; color: #fff; padding: 0.5rem 1.25rem;">
-              🖨️ Print Official Receipt
+              🖨️ Print sample receipt
             </button>
           </div>
         </div>
@@ -186,7 +168,7 @@
           
           <!-- Watermark Background -->
           <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 5rem; font-weight: 900; color: rgba(20, 90, 50, 0.04); pointer-events: none; white-space: nowrap; font-family: var(--font-display);">
-            CHM COLLEGE PAID
+            SAMPLE ONLY
           </div>
 
           <div style="text-align: center; border-bottom: 2px solid #145a32; padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
@@ -212,7 +194,7 @@
             <div><strong>Course / Class:</strong> <span style="font-weight:700;">${courseName}</span></div>
             <div><strong>Roll / Form No:</strong> <span>${rollNo}</span></div>
             <div><strong>PRN:</strong> <span>${prn}</span></div>
-            <div><strong>Payment Mode:</strong> <span>Online UPI / IMPS</span></div>
+            <div><strong>Payment Mode:</strong> <span>${method}</span></div>
             <div><strong>Transaction Reference:</strong> <span style="font-family: monospace;">${txnId}</span></div>
           </div>
 
@@ -250,8 +232,8 @@
               </div>
               <div style="font-size: 0.72rem; color: #64748b;">
                 Computer generated e-receipt.<br>
-                Valid without physical signature.<br>
-                Scan QR to verify on CHM portal.
+                Sample only. No funds transferred.<br>
+                Use the reference number to check this device’s records.
               </div>
             </div>
 
@@ -266,6 +248,9 @@
       </div>
     `;
 
+    feeDisplay.querySelectorAll('input[name="pay-method"]').forEach(radio=>radio.onchange=()=>{
+      document.getElementById('method-info').textContent = radio.parentElement.innerText.trim()+' · Simulation only. No money will be transferred.';
+    });
     feeDisplay.scrollIntoView({ behavior: 'smooth' });
   };
 })();

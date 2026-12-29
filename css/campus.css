@@ -1,0 +1,210 @@
+/* Shared public-facing college theme */
+:root,html[data-theme=dark] {
+ --chm-emerald:#07563f;--chm-emerald-dark:#093e32;--chm-emerald-light:#137055;--chm-emerald-soft:#eaf1e9;
+ --chm-navy:#103d32;--chm-navy-light:#26594a;--chm-gold:#a15e0e;--chm-gold-bright:#edb847;
+ --chm-gold-gradient:#efb846;--chm-accent-blue:#16624c;--primary-navy:#103d32;--primary-emerald:#07563f;
+ --bg-body:#fcfbf6;--bg-alt:#eff4ed;--bg-nav:white;--bg-surface:white;--bg-surface-elevated:white;
+ --bg-card:white;--bg-light:#eff4ed;--card-bg:white;--bg-footer:#093e32;
+ --text-primary:#103d32;--text-secondary:#344e44;--text-color:#344e44;--text-muted:#53695f;--text-accent:#07563f;
+ --border-light:#dfe4dc;--border-color:#dfe4dc;--border-strong:#b8c9bd;
+ --font-display:Georgia,'Times New Roman',serif;--font-heading:Arial,sans-serif;--font-body:Arial,sans-serif;
+ --shadow-lg:0 6px 24px #103d320d;--shadow-xl:0 9px 34px #103d3210;--shadow-emerald:0 4px 10px #103d3212;
+}
+html.cs-large{font-size:112%}
+body[data-campus]{margin:0;background:#fcfbf6;color:#103d32;font-family:Arial,sans-serif;overflow-wrap:anywhere}
+body[data-campus] :is(button,input,textarea,select){font-family:inherit;max-width:100%;min-width:0}
+body[data-campus] :is(button,a,select,[role=button]){touch-action:manipulation}
+body[data-campus] :is(button,[role=button]){cursor:pointer}
+body :focus-visible{outline:3px solid #cf891c;outline-offset:3px}
+body:has(dialog[open]){overflow:hidden}
+body[data-campus]>:is(.topbar,.top-bar,.top-utility-bar,.site-header,.header,.navbar,.main-navigation,.top-brand-bar),
+body[data-campus] :is(#chm-cmd-trigger-btn,#chandibot-launcher,#chmHudToggle,.mobile-bottom-nav){display:none!important}
+.campus-shell,.cs-trail,.cs-end,#campus-directory{font:14px/1.45 Arial,sans-serif;color:#103d32;text-align:left}
+.campus-shell{background:white;border-bottom:1px solid #dfe4dc}
+.cs-strip{background:#093e32;color:white}
+.cs-strip>div,.cs-main,.cs-trail,.cs-end,.cs-links,.cd-top,.cs-tools{display:flex;align-items:center;gap:24px}
+.cs-strip>div,.cs-main,.cs-trail,.cs-end{width:89%;max-width:1320px;margin:auto}
+.cs-strip>div{height:37px;font-size:12px}
+.cs-strip span,.cs-brand,.cs-trail span+*,.cs-end a{margin-right:auto}
+.cs-main{height:86px;font-weight:700}
+:is(.campus-shell,.cs-trail,.cs-end,#campus-directory) :is(a,button){font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+.cs-main .cs-brand{display:flex;align-items:center;gap:10px;font:bold 26px/1.15 Georgia,serif;letter-spacing:-1px}
+.cs-brand small{display:block;font:bold 10px Arial,sans-serif;letter-spacing:2.6px;margin-top:3px}
+.cs-brand i{background:url(../assets/images/logo.png) right center/auto 100% no-repeat;width:48px;height:60px}
+.cs-main>a:nth-of-type(2),.cs-main button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.cs-main>a:nth-of-type(2){background:#07563f;color:white;padding:0 18px;border-radius:8px}
+.cs-links a:hover,.cs-links [aria-current],.cs-trail a:hover{text-decoration:underline;text-decoration-color:#d89e26;text-underline-offset:7px}
+.cs-trail{gap:12px;font-size:13px;color:#496157;min-height:53px}
+.cs-trail button,.cs-end button{margin-left:auto;font-weight:bold;color:#07563f}
+.cs-note{background:#f7efd9;color:#684a19;font:13px/1.45 Arial,sans-serif;padding:9px 5.5%;text-align:center}
+.cs-end{justify-content:space-between;padding:22px 0 30px}
+#campus-directory{position:fixed;inset:0;margin:auto;box-sizing:border-box;background:#fcfbf6;border:none;border-radius:18px;padding:22px;width:min(680px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#campus-directory::backdrop{background:#06291fb3}
+#campus-directory [hidden]{display:none!important}
+.cd-top{justify-content:space-between;font:28px Georgia,serif;letter-spacing:-1px}
+.cd-top button{width:44px;height:44px}
+#campus-directory input{display:block;background:white;width:100%;border:1px solid #a2b8ab;margin:12px 0;padding:14px;font-size:16px;color:#103d32;border-radius:8px}
+.cd-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cd-list section{padding:0;margin:0;text-align:left}
+.cd-list b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#785016;padding:14px 0}
+.cd-list a,.cs-tools button{display:flex;align-items:center;min-height:44px;border-bottom:1px solid #dce2d8!important}
+.cd-list a:after{content:'→';margin-left:auto}
+#campus-directory :is(a:hover,[aria-current]){background:#e2f1e5}
+.cs-tools{gap:12px;flex-wrap:wrap}
+body[data-campus] .cs-intro{position:relative;background:linear-gradient(90deg,#faf9f1 0%,#faf9f1 53%,transparent 82%),url('../assets/images/chm-campus-illustration.webp') right 41%/47% auto no-repeat,#faf9f1!important;color:#103d32!important;border:none;border-bottom:1px solid #dce2d8;padding:clamp(32px,4vw,66px) 5.5%!important;text-align:left!important;margin:0 auto 26px!important;overflow:visible}
+.cs-intro:before,.cs-intro:after{display:none!important}
+body[data-campus] .cs-intro>.container{width:100%;max-width:1320px;padding:0;margin:auto;text-align:left}
+body[data-campus] .cs-intro :is(h1,h2),.cs-title,body[data-campus] .slide-title{font:400 clamp(32px,3.6vw,58px)/1.07 Georgia,serif!important;color:#103d32!important;letter-spacing:-.043em!important;text-shadow:none!important;text-transform:none!important;margin:12px 0 18px!important}
+body[data-campus] .cs-intro :is(h1,h2,p,.hero-sub){max-width:60%!important;text-align:left!important;margin-left:0!important}
+body[data-campus] .cs-intro :is(p,.hero-sub,.hero-desc){color:#405c50!important;font:16px/1.6 Arial,sans-serif!important;opacity:1}
+body[data-campus] .cs-intro :is(.badge,.section-eyebrow,.hero-badge-pill,.hero-tag,.hero-eyebrow){background:none!important;color:#22634b!important;font:bold 12px/1.5 Arial,sans-serif!important;letter-spacing:1.6px;border:0;border-left:3px solid #dda92f;padding:0 10px;box-shadow:none;text-transform:uppercase}
+body[data-campus] main.container{max-width:1220px;width:89%;padding:26px 0 48px!important;margin:auto}
+body[data-campus] main>.cs-intro{border-radius:14px;padding:32px 3%!important}
+body[data-campus] :is(.btn-primary,.btn.btn-primary,.btn-action.btn-gold,.btn-gold-action){background:#07563f!important;color:white!important;border:1px solid #07563f!important;text-shadow:none!important}
+body[data-campus] :is(.btn-secondary,.btn.btn-secondary){background:white!important;color:#07563f!important;border:1px solid #819e90!important}
+body[data-campus] :is(.btn,.btn-primary,.btn-secondary,.btn-action){font:600 14px/1.3 Arial,sans-serif!important;min-height:44px;white-space:normal!important;text-align:center;display:inline-flex;justify-content:center;align-items:center;gap:6px;max-width:100%;border-radius:8px!important;box-shadow:none!important;transition:background-color .15s;transform:none!important}
+body[data-campus] :is(.btn-primary,.btn-secondary,.btn-action):hover{background:#103d32!important;color:white!important}
+body[data-campus] :is(.form-control,select,input:not([type=range],[type=radio],[type=checkbox],[type=color]),textarea){border:1px solid #afc4b8!important;border-radius:8px!important;min-height:46px;padding:10px 12px!important;background:white!important;color:#143c30!important;font-size:16px!important;box-sizing:border-box}
+body[data-campus] :is(.form-control,input,select,textarea):focus{outline:2px solid #087450;outline-offset:1px}
+body[data-campus] :is(.paper-card,.portal-tile,.hud-card,.ml-panel,.form-card,.section-card,.faculty-card,.club-card,.event-card,.job-card,.card){border-radius:15px;border-color:#dbe3d9;box-shadow:0 4px 16px #103d320a;transform:none}
+body[data-campus] :is(.site-footer,footer.footer){background:#093e32!important;color:white}
+.cs-table{width:100%;overflow:auto;overscroll-behavior-x:contain}
+.cs-table table{min-width:550px}
+body[data-campus] :is(img,canvas,video,iframe){max-width:100%}
+body[data-campus] :is(.modal-backdrop,.modal-overlay,[id$="-modal"]){overflow-y:auto;overscroll-behavior:contain}
+body[data-campus] :is(.modal-backdrop,.modal-overlay,[id$="-modal"])>div{max-height:90dvh;overflow:auto;max-width:96vw}
+#chm-persona-hud .chm-hud-drawer{bottom:0;max-height:84dvh;overflow:auto;width:min(360px,92vw)}
+body #chandibot-window{bottom:15px;max-height:85dvh;width:min(380px,95vw)}
+@media(max-width:1050px){.cs-links{display:none}}
+@media(max-width:820px){
+ .cs-strip span{display:none}.cs-strip>div{justify-content:space-between;height:32px;font-size:11px;gap:6px}
+ .cs-main{height:70px;gap:10px}.cs-main .cs-brand{font-size:20px;gap:6px}.cs-brand small{font-size:8px}.cs-brand i{width:36px;height:45px}
+ .cs-main button{font-size:0;gap:0;min-width:36px}.cs-main>a:nth-of-type(2){font-size:12px;padding:0 12px;min-height:40px}
+ .cs-trail{font-size:12px;gap:6px;min-height:44px}.cs-trail button{white-space:nowrap}
+ .cs-note{font-size:12px;text-align:left}
+ body[data-campus] .cs-intro{background:#eff4e9!important;padding:28px 5.5%!important;margin:0 auto 8px!important}
+ body[data-campus] .cs-intro :is(h1,h2,p,.hero-sub){max-width:100%!important}
+ body[data-campus] .cs-intro :is(h1,h2){font-size:34px!important}
+ body[data-campus] main.container,body[data-campus] .main-wrapper{width:91%;padding:18px 0 32px!important;margin:auto}
+ body[data-campus] :is(main,.cs-intro,footer,.ml-panel,[id$="-modal"]) :is(div,section,article,form,aside){min-width:0;box-sizing:border-box}
+ body[data-campus] :is(main,footer,.cs-intro,.ml-panel,[id$="-modal"]) :is([style*="grid-template-columns"],.hud-grid,.footer-grid,.footer__grid,.portal-tiles,.filter-grid,.form-grid,.grid-2,.grid-3,.grid-4,.ai-hero-inner,.dashboard-grid,.ml-grid,.split-layout){grid-template-columns:minmax(0,1fr)!important}
+ body[data-campus] [style*="grid-column: span"]{grid-column:auto!important}
+ body[data-campus] :is(main,.cs-intro,.ml-panel,[id$="-modal"]) :is([style*="display: flex"],.paper-card,.controls-panel,.floorplan-header,.candidate-strip,.selector-group,.ml-panel-header,.question-row){flex-wrap:wrap!important;gap:10px;max-width:100%}
+ body[data-campus] :is(main,.ml-panel,[id$="-modal"]) :is([style*="padding: 2"],[style*="padding: 3"],.ml-panel,.hud-card,.paper-card){padding:16px!important}
+ body[data-campus] :is(main,footer) :is(button,a.btn){min-height:44px}
+ body[data-campus] :is(.form-group,select,.selector-group,.custom-select){width:100%}
+ body[data-campus] :is(main,.cs-intro) [style*="flex: 1;"]{flex-basis:185px!important}
+ body[data-campus] :is(.footer__inner,.footer__content,.footer__links){display:block}
+ body[data-campus] .site-footer{padding:30px 5%}
+ body[data-campus] .cs-table{font-size:14px}
+ body[data-campus] *{backdrop-filter:none!important;scroll-margin-top:12px}
+}
+@media(max-width:580px){.cd-list{grid-template-columns:1fr}.cs-tools{gap:8px;font-size:12px}.cs-tools button{min-height:40px}}
+@media(max-width:359px){.cs-main>a:nth-of-type(2){display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media print{.campus-shell,.cs-trail,.cs-note,.cs-end,#campus-directory,.chandibot-widget,#chm-persona-hud{display:none!important}.cs-table{overflow:visible}.cs-table table{min-width:0}}
+body[data-campus] .modal-backdrop:not([style*="display"]){display:none}
+.service-sheet{box-sizing:border-box;width:min(94vw,560px);max-height:88dvh;overflow:auto;position:fixed;inset:0;margin:auto;padding:25px;border:1px solid #dfe4dc;border-radius:16px;background:white;color:#103d32}
+.service-sheet::backdrop{background:#092f24a8}
+.service-sheet :is(label,input){display:block;margin-block:12px;width:100%}
+.service-sheet button[aria-label]{float:right;font-size:25px;border:0;color:#07563f;background:white;width:44px;height:44px}
+.service-sheet :is(h2,pre,p){margin:16px 0;white-space:pre-wrap}
+.service-sheet pre{font:16px/1.65 Arial,sans-serif}
+.service-sheet p,.service-sheet small{color:#53695f;font-size:13px}
+.service-sheet button{padding:9px 14px;margin-bottom:6px}
+.cs-merit{margin-top:22px;padding:18px;background:white;border:1px solid #dfe4dc;border-radius:12px}
+.cs-merit summary{cursor:pointer;font-weight:bold}
+body[data-campus] .cs-intro :is(.hero-title,.hero-sub,.metric-lbl,.hero-badge,.metric-val){color:#103d32!important;-webkit-text-fill-color:currentColor;background:none;border:none}
+.cs-intro .metric-card{background:#fff;border:1px solid #dfe4dc}
+.cs-intro .metric-ribbon{gap:10px;max-width:100%}
+body[data-campus] .cs-intro [style*="background: rgba(0,0,0"]{background:white!important;border:1px solid #dfe4dc!important}
+body[data-campus] :is(.score-ticker,.student-badge-card,.candidate-strip,.stage-podium,.offline-box,.hero-overlay,main>div[style*="#071529"],main>div[style*="#0f172a"][style*="gradient"]){background:#093e32!important;color:white!important;box-shadow:none!important;border-color:#386659!important}
+body[data-campus] :is(.score-ticker,.candidate-strip,.student-badge-card,.offline-box,main>div[style*="#071529"]) :is(h1,h2,h3,h4,p,.score,.cand-meta *){color:white!important}
+body[data-campus] .cs-intro .candidate-strip{max-width:100%;width:fit-content}
+body[data-campus] .cs-intro .student-badge-card :is(h2,p){max-width:100%!important;color:white!important}
+body[data-campus] :is(.score-ticker,.candidate-strip,.offline-box,.hero-section,main>div[style*="#071529"]) .btn-primary{background:white!important;color:#093e32!important}
+body[data-campus] .hero-section{background:#093e32!important}
+body[data-campus] .hero-section :is(h1,p){color:white!important}
+body[data-campus] .verify-card,body[data-campus] #login-box{margin-top:14px!important}
+body[data-campus] #desks-grid-box{min-width:960px}
+body[data-campus] .chm-personas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chmHudDrawer:not(.open){visibility:hidden}
+#chmHudClose:empty:before,#chmHudClose:has(i):before{content:'×'}
+body[data-campus] .cs-trail button{margin-left:auto}
+body[data-campus] :is(.fee-slip,.wizard-step) input[type=file]{width:100%}
+body[data-campus] .form-group{overflow-wrap:normal}
+body[data-campus] :is(.ticker-items,.ticker-track){animation:none;transform:none;flex-wrap:nowrap;overflow-x:auto}
+body[data-campus] .ticker-bar{overflow:auto}
+@media screen {
+ body[data-campus=pitch-deck]{background:#fcfbf6;--text-main:#103d32;--text-muted:#436255;--gold-solid:#a15e0e}
+ .deck-container{height:100dvh;max-width:100vw}
+ .deck-container :is(.deck-header,.deck-footer,.speaker-notes-drawer){background:#093e32;color:white}
+ .deck-container :is(.deck-header,.deck-footer,.speaker-notes-drawer) :is(h1,p,a,button,#slideCounter){color:white!important}
+ .deck-container .slide{overflow:auto;justify-content:flex-start;padding:28px 5%;box-sizing:border-box;background:#fcfbf6}
+ .deck-container .slide:not(.active){visibility:hidden}
+ .deck-container .deck-card{background:white;color:#103d32;border-color:#dfe4dc}
+ .deck-container .slide :is(h3,h4,p,.card-title,.card-desc,.slide-subtitle,.text-white,li,td){color:#234e3d!important}
+ .deck-container .slide :is(.grid-2,.grid-3,.grid-4){height:auto;flex:none}
+ #btnNext:before{content:'→'}#btnPrev:before{content:'←'}
+ .deck-container .btn-nav i{display:none}
+}
+@media(max-width:820px){
+ body[data-campus] .cs-main button{font-size:0;gap:0}
+ body[data-campus] .cs-main>a:nth-of-type(2){font-size:12px}
+ .cs-intro .metric-ribbon{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .cs-intro .metric-card{min-width:0;padding:10px}
+ body[data-campus] .cs-intro .metric-val{font-size:24px}
+ .cs-intro .metric-lbl{font-size:12px}
+ body[data-campus] :is(.audit-row,.selector-group,.stage-podium,.search-group,.toolbar,.filter-row,.controls-panel){flex-wrap:wrap;gap:10px;max-width:100%}
+ .deck-container .deck-header{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px;flex:none}
+ .deck-container .brand-group,.deck-container .header-actions{width:100%;gap:6px}
+ .deck-container .header-actions{overflow-x:auto}
+ .deck-container .btn-hud{white-space:nowrap;font-size:12px;padding:6px;min-height:40px}
+ .deck-container .brand-text h1{font-size:16px}
+ .deck-container :is(.brand-text p,.hud-chip,.progress-track){display:none}
+ .deck-container .deck-footer{height:64px;flex:none;padding:8px 12px;gap:8px}
+ .deck-container .slide-dots{display:none}
+ .deck-container .slide>*{flex-shrink:0}
+ body[data-campus] .cs-table table{min-width:480px}
+}
+@media print{
+ body:has(.service-sheet[open])>*:not(.service-sheet[open]),.service-sheet :is(button,form){display:none!important}
+ body:has(.service-sheet[open]){display:block!important;overflow:visible!important}
+ .service-sheet[open]{position:static;width:100%;max-height:none;overflow:visible;border:0}
+ .service-sheet::backdrop{background:white}
+ body[data-campus]:after{content:"CHM College · Sample output only · Not an official document";display:block;color:#555;text-align:center}
+}
+body[data-campus] .cs-main button{min-height:44px}
+body[data-campus] .slide-title,body[data-campus] .deck-container .slide-eyebrow{background:none!important;-webkit-text-fill-color:currentColor!important;color:#07563f!important}
+body[data-campus] .deck-card .card-icon{color:#07563f!important}
+body[data-campus] .id-card-wrapper{max-width:100%}
+body[data-campus] .hero-slide{transform:none!important;animation:none!important}
+body[data-campus] .cs-intro .hero-title{background:none!important}
+body[data-campus] .cs-trail button{margin-left:auto!important}
+body[data-campus] .service-sheet svg{display:block;margin:10px auto;max-width:100%;height:auto}
+body[data-campus] #chmHudDrawer{right:0;max-width:calc(100vw - 40px)}
+body[data-campus] .btn-primary:disabled{opacity:.6}
+@media(max-width:820px){
+ body[data-campus] .cs-main button[aria-label]{font-size:0!important}
+ body[data-campus] :is(.fest-grid,.rly-form-grid){grid-template-columns:minmax(0,1fr)}
+ body[data-campus] .id-card-wrapper{height:330px}
+ body[data-campus] .id-card-wrapper :is(.id-card-front,.id-card-back){padding:14px;overflow:auto}
+ body[data-campus] .cs-intro{border-top:3px solid #c9973a}
+ body[data-campus] .cs-intro :is(h1,h2){font-size:clamp(30px,8vw,38px)!important}
+ body[data-campus] .cs-intro :is(.btn-primary,.btn-secondary){max-width:100%;flex-grow:1}
+ body[data-campus] .cs-intro>.container{max-width:100%}
+ body[data-campus] .cs-intro .metric-card{margin:0}
+ body[data-campus] .cs-intro .metric-lbl{overflow-wrap:break-word}
+}
+@media(max-width:720px){
+ body[data-campus] .programs-grid{grid-template-columns:minmax(0,1fr)!important}
+ body[data-campus] .program-card{min-width:0;max-width:100%}
+ body[data-campus] .program-meta{flex-wrap:wrap}
+}
+@media(max-width:820px){
+ body[data-campus=college-services] section [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ body[data-campus=college-services] section [style*="display: flex"]{flex-wrap:wrap;min-width:0}
+ body[data-campus=college-services] section :is([style*="padding: 3rem"],[style*="padding: 2rem"]){padding:16px!important}
+ body[data-campus=college-services] section :is(div,form){min-width:0}
+}
+body[data-campus] .recruiter-track{animation:none;overflow-x:auto;max-width:100%;transform:none}

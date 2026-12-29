@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Exam Hall Seating & Anti-Cheating Room Allocation Engine - Smt. CHM College Ulhasnagar. Automated checkerboard seating algorithm, 2D hall floorplan visualizer, student seat finder, and Mumbai University Form 3 invigilator muster.">
+  <meta name="description" content="Exam seating & room finder - Smt. CHM College Ulhasnagar. Automated checkerboard seating algorithm, 2D hall floorplan visualizer, student seat finder, and Mumbai University Form 3 invigilator muster.">
   <title>AI Exam Hall Seating & Room Allocator | Smt. CHM College</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -621,7 +621,9 @@
       .no-print { display: none !important; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/qr-scanner.js"></script></head>
 <body>
 
   <!-- Top Brand Navigation Bar -->
@@ -644,7 +646,7 @@
   <section class="hero-banner">
     <div class="hero-container">
       <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Module 23 &bull; AI Examination Operations</div>
-      <h1 class="hero-title">AI Exam Hall Seating & Anti-Cheating Room Allocation Engine</h1>
+      <h1 class="hero-title">Exam seating & room finder</h1>
       <p class="hero-sub">
         Automated multi-stream checkerboard room seating engine preventing adjacent subject overlap under Mumbai University Examination Ordinances. Features live 2D floorplan visualization, student seat admit finder, and invigilator Form 3 muster generation.
       </p>
@@ -739,7 +741,7 @@
       <div class="search-finder-box">
         <div class="search-finder-left">
           <i class="fa-solid fa-magnifying-glass" style="color: var(--ds-gold);"></i>
-          <input type="text" id="seat-search-input" value="Roll 45 (Satnam Singh Vohra)" placeholder="Search by Roll No, Student Name, or PRN...">
+          <input type="text" id="seat-search-input" value="Satnam Singh Vohra" placeholder="Search by Roll No, Student Name, or PRN...">
           <button class="btn-action btn-gold" onclick="performSeatSearch()">
             Search Desk
           </button>
@@ -1049,7 +1051,7 @@
     }
 
     function performSeatSearch() {
-      const q = document.getElementById('seat-search-input').value.toLowerCase();
+      const q = document.getElementById('seat-search-input').value.trim().toLowerCase(); if(!q){alert("Enter a name, seat or roll number.");return;}
       const match = desksData.find(d => 
         d.studentName.toLowerCase().includes(q) || 
         String(d.rollNum).includes(q) || 
@@ -1064,8 +1066,7 @@
           node.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       } else {
-        alert('Student or Desk not found in current active hall. Searching Satnam Singh Vohra (Roll 45)...');
-        highlightSatnamSeat();
+        alert('No matching seat in this hall. Check your search or select another hall.');
       }
     }
 

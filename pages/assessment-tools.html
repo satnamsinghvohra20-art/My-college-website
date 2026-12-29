@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NEP 2020 Bloom's Taxonomy Question Paper Generator and Course Outcome (CO-PO) Assessment Tool - Smt. Chandibhai Himathmal Mansukhani College, Ulhasnagar.">
   <title>NEP 2020 Assessment & Bloom's Taxonomy Tool | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -52,6 +52,9 @@
       gap: 15px;
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -326,7 +329,7 @@
     function addCustomQuestion() {
       const qText = prompt('Enter Question Text:');
       if (!qText) return;
-      const marks = prompt('Enter Marks for this question:', '5');
+      const marks=Number(prompt('Marks (1–100)', '5')); if(!Number.isInteger(marks)||marks<1||marks>100)return;
       
       const container = document.getElementById('questions-list');
       const div = document.createElement('div');
@@ -339,11 +342,11 @@
             <span class="paper-meta-tag" style="background: #fef9c3; color: #854d0e; font-weight: 600;">CO3</span>
             <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-emerald);">[${marks} Marks]</span>
           </div>
-          <p style="margin: 0; font-size: 0.9rem; color: var(--text-color);">${qText}</p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--text-color);"></p>
         </div>
       `;
-      container.appendChild(div);
-      alert('Question added and Bloom taxonomy distribution updated!');
+      div.querySelector('p').textContent=qText; container.appendChild(div);
+      div.scrollIntoView({block:'center'});
     }
 
     function generateOfficialPaper() {

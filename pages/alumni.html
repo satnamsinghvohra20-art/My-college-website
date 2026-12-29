@@ -41,6 +41,9 @@
       border: 3px solid var(--chm-gold);
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -295,7 +298,7 @@
     function bookMentorship(name) {
       const email = prompt('Enter your student email or PRN to schedule a 1-on-1 career mentorship session with ' + name + ':', 'aakash.lalwani@chm.edu.in');
       if (email) {
-        alert('✅ Mentorship Request Sent! ' + name + ' will receive your request and schedule a Google Meet session with you.');
+        campusDraft('Mentorship enquiry',null,name);
       }
     }
 

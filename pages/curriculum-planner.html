@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NEP 2020 Curriculum Architecture, Academic Bank of Credits (ABC / APAAR ID) & Multi-Disciplinary Degree Pathway Planner - Smt. CHM College, Ulhasnagar.">
   <title>NEP 2020 Curriculum & Credit Planner | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -100,6 +100,9 @@
       pointer-events: none;
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -445,7 +448,7 @@
       const minor = document.getElementById('nep-minor').selectedOptions[0].text;
       const total = document.getElementById('totalCreditDisplay').textContent;
 
-      alert(`✅ Academic Bank of Credits (ABC / APAAR) Synchronization Complete!\n\nAPAAR ID: 9182 4022 7109\nStudent: Satnam Singh\nMajor Discipline: ${major}\nMinor Stream: ${minor}\nAllocated Credits: ${total}\nStatus: Cryptographically logged to DigiLocker Master Ledger.`);
+      campusDraft('Credit allocation',null,major+' · '+minor+' · '+total+' credits');
     }
 
     document.addEventListener('DOMContentLoaded', updateCredits);

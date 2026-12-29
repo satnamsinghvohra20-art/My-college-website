@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Student Clubs, Extension Activities, NSS, NCC, DLLE and Social Credit Tracker - Smt. Chandibhai Himathmal Mansukhani College, Ulhasnagar.">
   <title>Student Clubs & Extension Activities (NSS / NCC / DLLE) | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -53,6 +53,9 @@
     .tag-dlle { background: #fef9c3; color: #854d0e; }
     .tag-rota { background: #f3e8ff; color: #6b21a8; }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -340,7 +343,10 @@
   <script src="../js/ai-bot.js"></script>
   <script>
     function checkVolunteerHours() {
-      alert('Verification Successful: 128.5 volunteer hours validated for Ordinance 0.229 benefits.');
+      const id=document.getElementById('chk-vol-id').value.trim().toUpperCase();
+      const found=id==='TYIT-028';
+      document.getElementById('vol-res-box').style.display=found?'flex':'none';
+      if(!found)alert('No sample hours found. Try TYIT-028.');
     }
 
     function openEnrollModal(unit) {
@@ -357,7 +363,7 @@
     function handleEnrollSubmit(e) {
       e.preventDefault();
       const volId = 'CHM-VOL-2026-' + Math.floor(1000 + Math.random() * 9000);
-      alert(`✅ Enrollment Confirmed!\n\nVolunteer ID: ${volId}\nUnit: ${document.getElementById('enroll-target-unit').value}\nYour profile has been logged on the University of Mumbai NSS / DLLE portal.`);
+      campusDraft('Volunteer enrolment',volId,document.getElementById('enroll-target-unit').value);
       closeEnrollModal();
     }
   </script>

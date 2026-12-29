@@ -2,7 +2,7 @@
    SMT. CHM COLLEGE - PROGRESSIVE WEB APP SERVICE WORKER (v6.0.0)
    ============================================================================== */
 
-const CACHE_NAME = 'chm-college-cache-v8';
+const CACHE_NAME = 'chm-college-cache-v9';
 const PRECACHE_ASSETS = [
   './',
   'index.html',
@@ -38,6 +38,7 @@ const PRECACHE_ASSETS = [
   'pages/clubs.html',
   'pages/green-campus.html',
   'css/theme.css',
+  'css/campus.css', 'js/campus.js', 'js/service-actions.js', 'js/qrcode.js', 'assets/images/chm-campus-illustration.webp', 'college-services.html',
   'css/components.css',
   'css/responsive.css',
   'js/store.js',

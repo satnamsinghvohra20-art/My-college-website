@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Public Cryptographic Credential Verification Portal - Smt. CHM College Ulhasnagar (College Code: 217). Real-time SHA-256 verification of Hall Tickets, Ordinance 0.229 Grace Mark Certificates, and Railway Concession Passes.">
+  <meta name="description" content="Public Document verification Portal - Smt. CHM College Ulhasnagar (College Code: 217). Real-time SHA-256 verification of Hall Tickets, Ordinance 0.229 Grace Mark Certificates, and Railway Concession Passes.">
   <title>Public Credential Verification Portal | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -100,6 +100,8 @@
       to { transform: rotate(360deg); }
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
 </head>
 <body>
 
@@ -123,10 +125,10 @@
         <i class="fa fa-certificate"></i> STATUTORY PUBLIC VERIFICATION DESK
       </div>
       <h1 style="font-family: 'Cinzel', serif; font-size: 2.2rem; margin: 0 0 0.75rem;">
-        Cryptographic Credential Verification
+        Document verification
       </h1>
       <p style="color: #cbd5e1; max-width: 620px; margin: 0 auto; font-size: 0.95rem;">
-        Real-time SHA-256 validation engine for degrees, semester hall tickets, Ordinance 0.229 sports grace marks, and Central Railway Form 129-B concession passes.
+        Search sample records and receipts saved on this device. This does not verify official documents.
       </p>
     </div>
   </header>
@@ -143,7 +145,7 @@
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <input type="text" id="token-input" class="form-input" style="flex: 1; min-width: 260px;" placeholder="e.g. CHM-CR-129B-94821 or 2024016400329104">
           <button type="button" id="verify-btn" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">
-            <i class="fa fa-search"></i> Verify Authenticity
+            <i class="fa fa-search"></i> Check sample record
           </button>
           <button type="button" id="scan-camera-btn" class="btn btn-secondary" style="padding: 0.75rem 1.25rem;">
             <i class="fa fa-camera"></i> Scan Document QR
@@ -167,18 +169,18 @@
 
         <div style="text-align: center; margin-bottom: 1.5rem;">
           <div id="status-badge-el" class="cert-badge valid">
-            <i class="fa fa-check-circle"></i> VERIFIED & AUTHENTIC CREDENTIAL
+            <i class="fa fa-check-circle"></i> SAMPLE RECORD FOUND
           </div>
           <h2 id="cert-title-el" style="font-family: 'Cinzel', serif; font-size: 1.5rem; margin: 1rem 0 0.4rem; color: var(--text-primary);">
             Central Railway Student Concession Pass (Form 129-B)
           </h2>
           <div style="font-size: 0.85rem; color: #64748b;">
-            Issued under seal of Smt. CHM College, Ulhasnagar (Affiliated to University of Mumbai)
+            Demo record for reference only
           </div>
         </div>
 
         <div class="hash-display" id="hash-display-el">
-          SHA-256 Digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          Reference: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
         </div>
 
         <!-- Metadata Grid -->
@@ -267,24 +269,22 @@
       const resultContainer = document.getElementById('result-container');
 
       function verifyToken(token) {
-        if (!token) return;
+        if(!token)token=' ';
         const clean = token.trim();
-        const data = KNOWN_TOKENS[clean] || {
-          title: 'University Examination Hall Ticket & Admit Card',
-          name: 'Satnam Singh Vohra',
-          prn: clean,
-          course: 'B.Sc (Information Technology & Data Science)',
-          hash: 'f928471029481029381029384719283719283719283719283719283719283719',
-          date: new Date().toLocaleString() + ' IST',
-          valid: true
-        };
-
+        const receipt=window.CHMStore?.getState().feeReceipts.find(r=>r.id===clean);
+        const data=Object.hasOwn(KNOWN_TOKENS,clean)?KNOWN_TOKENS[clean]:receipt?{
+          title:'Sample payment receipt',name:'Local record',prn:receipt.id,course:receipt.type,
+          hash:receipt.certHash,date:receipt.date
+        }:null;
+        tokenInput.setCustomValidity(data?'':'No matching sample record on this device.');
+        tokenInput.oninput=()=>tokenInput.setCustomValidity('');
+        if(!data){resultContainer.style.display='none'; tokenInput.reportValidity();return;}
         resultContainer.style.display = 'block';
         document.getElementById('cert-title-el').textContent = data.title;
         document.getElementById('student-name-el').textContent = data.name;
         document.getElementById('student-prn-el').textContent = data.prn;
         document.getElementById('student-course-el').textContent = data.course;
-        document.getElementById('hash-display-el').textContent = 'SHA-256 Digest: ' + data.hash;
+        document.getElementById('hash-display-el').textContent = 'Reference: ' + data.hash;
         document.getElementById('issue-date-el').textContent = data.date;
 
         if (window.CHMAudio) window.CHMAudio.playSuccess();

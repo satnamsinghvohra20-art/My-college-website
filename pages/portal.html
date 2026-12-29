@@ -65,6 +65,10 @@
       padding: 1rem;
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/qrcode.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -282,7 +286,7 @@
 
     <!-- Faculty Live Announcement Broadcaster Simulator -->
     <div style="background: var(--bg-surface); border: 2px solid var(--chm-gold); border-radius: var(--radius-xl); padding: 2.25rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+      <div id="facultySection" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
         <div>
           <span class="section-eyebrow">FACULTY & ADMINISTRATION DEMO TOOL</span>
           <h3 style="color: var(--text-primary); font-size: 1.4rem; margin: 2px 0;">Instant Campus Notice Broadcaster</h3>
@@ -371,7 +375,7 @@
             <div style="background: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.15);">
               <div style="font-size: 0.85rem; color: #cbd5e1; text-transform: uppercase; font-weight: 700;">Live Attendance Feed</div>
               <div style="font-size: 3rem; font-weight: 900; color: #10b981; line-height: 1.1; margin: 0.5rem 0;">
-                <span id="live-checkin-count">42</span> / 60
+                <span id="live-checkin-count">0</span> / 60
               </div>
               <div style="font-size: 0.85rem; color: #e2e8f0; margin-bottom: 1rem;">Students Verified Present in Classroom</div>
               
@@ -660,6 +664,10 @@
           window.CHMScanner.open({
             title: 'Scan Smartboard Attendance QR Token',
             onScan: (token) => {
+              const stamp = /^CHM-DEMO-(\d{13})$/.exec(token);
+              const age = stamp ? Date.now()-Number(stamp[1]) : -1;
+              if (age<0 || age>15000) return alert('Scan a current demo attendance code.');
+              if(window.CHMStore?.getState().attendanceLog.some(row=>row.token===token))return alert('This code was already recorded on this device.');
               if (window.CHMStore) {
                 window.CHMStore.recordAttendance({
                   subject: 'Software Quality Assurance (USIT601)',
@@ -669,10 +677,10 @@
                 });
               }
               if (window.CHMAudio) window.CHMAudio.playSuccess();
-              alert(`✅ Attendance Verified! Token [${token}] accepted by Ulhasnagar Campus Geo-Fence.`);
+              alert(`Sample attendance recorded on this device.`);
               const countEl = document.getElementById('live-checkin-count');
               if (countEl) {
-                const cur = parseInt(countEl.textContent, 10) || 42;
+                const cur = parseInt(countEl.textContent, 10) || 0;
                 countEl.textContent = cur + 1;
               }
             }

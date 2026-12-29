@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Statutory Grievance Redressal, Anti-Ragging Watchdog & ICC POSH Cell - Smt. Chandibhai Himathmal Mansukhani College, Ulhasnagar. UGC 2023 Compliance.">
   <title>Statutory Grievance & Anti-Ragging Portal | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -115,6 +115,8 @@
       transform: rotate(-2deg);
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
 </head>
 <body>
 
@@ -177,7 +179,7 @@
       </div>
       <h2 style="font-family: var(--font-heading); font-size: 2.3rem; margin-bottom: 12px;">Institutional Grievance & Student Rights Redressal</h2>
       <p style="max-width: 750px; margin: 0 auto 20px; font-size: 1.05rem; opacity: 0.9;">
-        A transparent, time-bound, and strictly confidential grievance portal for students, faculty, and guardians. Automated 15-day statutory resolution clock with optional anonymous whistleblower reporting.
+        This demonstration does not notify the college. Use the college’s official reporting channel for a real complaint.
       </p>
       <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
         <a href="#lodge" class="btn-primary" style="padding: 10px 22px;">
@@ -249,7 +251,7 @@
             <i class="fas fa-feather-alt text-primary"></i> File a Formal Grievance / Redressal Request
           </h3>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
-            Your petition will be assigned a secure tracking token and placed directly before the respective statutory committee.
+            Use sample information only. Only a demonstration token is saved on this device.
           </p>
         </div>
         <span class="confidential-seal">STRICTLY CONFIDENTIAL</span>
@@ -261,9 +263,9 @@
           <div style="display: flex; align-items: center; gap: 12px;">
             <i class="fas fa-user-secret text-success" style="font-size: 1.6rem;"></i>
             <div>
-              <strong style="color: #166534; font-size: 0.95rem;">Anonymous Whistleblower Mode (Zero-Trace)</strong>
+              <strong style="color: #166534; font-size: 0.95rem;">Leave out personal details</strong>
               <p style="color: #15803d; font-size: 0.82rem; margin-top: 2px;">
-                Enable this to mask your identity, PRN, and contact information from lower scrutiny committees. Only the Principal Desk and Statutory Ombudsperson can view credentials if authorized.
+                Hide the identity fields in this sample form.
               </p>
             </div>
           </div>
@@ -504,7 +506,7 @@
         nameInput.disabled = true;
         prnInput.disabled = true;
         phoneInput.disabled = true;
-        alert('🔒 Anonymous Whistleblower Mode ACTIVATED.\n\nYour identity will be cryptographically shielded. Scrutiny officers will only review the statement without personally identifying details.');
+        alert("Identity fields are disabled. This demo does not send a report.");
       } else {
         nameInput.value = '';
         prnInput.value = '';
@@ -515,16 +517,19 @@
       }
     }
 
+    const previousDocket=localStorage.getItem('chm-demo-docket');
+    if(previousDocket) ['docketTokenDisplay','modalDocketRef'].forEach(id=>document.getElementById(id).textContent=previousDocket);
     function handleGrievanceSubmit(e) {
       e.preventDefault();
       const cell = document.getElementById('grv-cell').value;
       const nature = document.getElementById('grv-nature').value;
       const token = 'CHM-' + (cell === 'Anti-Ragging' ? 'RAG' : (cell === 'ICC' ? 'ICC' : 'SGRC')) + '-2026-' + Math.floor(1000 + Math.random() * 9000);
 
+      localStorage.setItem('chm-demo-docket',token);
       document.getElementById('docketTokenDisplay').textContent = token;
       document.getElementById('modalDocketRef').textContent = token;
 
-      alert(`✅ Grievance Petition Formally Registered!\n\nDocket Token: ${token}\nAuthority: ${cell}\nCategory: ${nature}\nStatutory SLA: 15 Working Days (UGC Clock Started)\n\nYou can track hearing notices and committee reports using this token.`);
+      alert('Sample docket saved on this device: '+token+'. No report has been sent.');
       window.location.hash = 'track';
     }
 

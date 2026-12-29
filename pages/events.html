@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Campus Fests, Cultural Events, Sports Meet & Technical Conclaves - Smt. Chandibhai Himathmal Mansukhani College, Ulhasnagar.">
   <title>Campus Events & Cultural Fests | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -83,7 +83,10 @@
       color: var(--text-color);
     }
   </style>
-</head>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
+<script defer src="../js/qrcode.js"></script></head>
 <body>
 
   <!-- Top Utilities Bar -->
@@ -338,7 +341,7 @@
         </div>
         <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
           <button type="button" onclick="closeDelegateModal()" class="btn btn-secondary">Cancel</button>
-          <button type="submit" class="btn btn-primary">Generate QR Entry Pass</button>
+          <button type="submit" class="btn btn-primary">Create sample QR pass</button>
         </div>
       </form>
     </div>
@@ -403,7 +406,7 @@
     function handleDelegateSubmit(e) {
       e.preventDefault();
       const passId = 'CHM-FEST-2026-' + Math.floor(1000 + Math.random() * 9000);
-      alert(`🎉 Contingent Entry Pass Confirmed!\n\nPass ID: ${passId}\nEvent: ${document.getElementById('delegate-event-name').value}\nEntry is valid through Gate 1 on showing your college student identity card.`);
+      campusDraft('Event registration',passId,document.getElementById('delegate-event-name').value);
       closeDelegateModal();
     }
   </script>

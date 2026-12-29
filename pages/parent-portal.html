@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Parent & Guardian ERP Desk - Smt. Chandibhai Himathmal Mansukhani College, Ulhasnagar. Real-time attendance monitoring, academic grades, and PTA interface.">
   <title>Parent & Guardian Desk | Smt. CHM College Ulhasnagar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -105,6 +105,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -445,14 +448,14 @@
   <script>
     function sendOtp() {
       const phone = document.getElementById('parent-phone').value;
-      if (!phone || phone.length < 10) {
+      if (!/^[0-9]{10}$/.test(phone)) {
         alert('Please enter a valid 10-digit mobile number.');
         return;
       }
       document.getElementById('otp-group').style.display = 'block';
       document.getElementById('send-otp-btn').style.display = 'none';
       document.getElementById('verify-btn').style.display = 'block';
-      alert('📲 Demo OTP sent to +91 ' + phone + '!\nUse demo OTP: 1234');
+      document.getElementById('otp-input').focus();
     }
 
     function handleParentLogin(e) {
@@ -464,7 +467,7 @@
       }
       document.getElementById('login-box').style.display = 'none';
       document.getElementById('dashboard-area').style.display = 'block';
-      window.scrollTo({ top: 120, behavior: 'smooth' });
+      if(location.hash==='#pta-modal')openPtaModal();else (document.getElementById(location.hash.slice(1))||document.getElementById('dashboard-area')).scrollIntoView();
     }
 
     function openPtaModal() {
@@ -478,7 +481,7 @@
     function handlePtaSubmit(e) {
       e.preventDefault();
       const refId = 'CHM-PTA-2026-' + Math.floor(1000 + Math.random() * 9000);
-      alert(`📅 Consultation Confirmed!\n\nToken: ${refId}\nClass Mentor Prof. Sunil K. Makhija has been notified. An SMS confirmation has been dispatched.`);
+      campusDraft('Mentor consultation',refId,'');
       closePtaModal();
     }
   </script>

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Central Library RFID Self-Checkout, Book Return Drop-Box, Overdue Fine Settlement and Shelf Pathfinder Kiosk - Smt. CHM College Ulhasnagar.">
   <title>Library RFID Self-Checkout & Pathfinder Kiosk | Smt. CHM College</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -133,7 +133,9 @@
       50% { transform: scale(1.08); }
     }
   </style>
-</head>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/qr-scanner.js"></script><script defer src="../js/store.js"></script></head>
 <body>
 
   <!-- Top Utilities Bar -->
@@ -551,7 +553,21 @@
       }
     }
 
+    function refreshLoans(){
+      const list=document.getElementById('returnBookSelect');
+      list.replaceChildren();
+      const active=CHMStore.getState().libraryLoans.filter(b=>b.status!=='Returned');
+      active.forEach(b=>list.add(new Option(b.title+' · Due '+b.dueDate,b.id)));
+      if(!active.length)list.add(new Option('No current loans',''));
+      document.querySelector('button[onclick="confirmBookReturn()"]').disabled=!active.length;
+      calculateFine();
+    }
+    document.addEventListener('DOMContentLoaded',refreshLoans);
     function issueBookAction() {
+      const book=bookCatalog[document.getElementById('bookSelect').value];
+      if(!book)return;
+      if(CHMStore.getState().libraryLoans.some(b=>b.rfidTag===book.acc&&b.status!=='Returned'))return alert('This book is already checked out.');
+      loadSelectedBook();
       const now = new Date();
       const dueDate = new Date();
       dueDate.setDate(now.getDate() + 14);
@@ -562,19 +578,11 @@
       const txId = 'CHM-LIB-2026-' + Math.floor(1000 + Math.random() * 9000);
       document.getElementById('recTxId').textContent = txId;
 
-      // Sync with reactive campus store
-      if (window.CHMStore) {
-        window.CHMStore.addLibraryLoan({
-          title: 'Introduction to Data Mining & Predictive Analytics',
-          author: 'Tan, Steinbach, Kumar',
-          rfidTag: 'RFID-5521-DM',
-          dueDate: dueDate.toISOString().split('T')[0]
-        });
-      }
-
+      CHMStore.addLibraryLoan({...book,rfidTag:book.acc,dueDate:dueDate.toISOString().split('T')[0]});
+      refreshLoans();
       if (window.CHMAudio) window.CHMAudio.playSuccess();
       
-      alert("🎉 Checkout Successful!\nDigital issue receipt generated.\nPlease collect your printed voucher.");
+      alert("🎉 Checkout Successful!\nDigital issue receipt generated.\nUse Print to save a copy.");
     }
 
     function calculateFine() {
@@ -584,21 +592,22 @@
       const fineDetail = document.getElementById('fineDetailText');
       const upiArea = document.getElementById('upiPaymentArea');
 
-      if (sel === 'overdue5') {
+      const loan=window.CHMStore?.getState().libraryLoans.find(b=>b.id===sel);
+      if (loan?.fine>0) {
         fineBadge.style.background = '#fee2e2';
         fineBadge.style.color = '#b91c1c';
-        fineBadge.textContent = '⚠️ OVERDUE - 12 DAYS PAST DUE DATE';
-        fineAmt.textContent = '₹24.00';
+        fineBadge.textContent = 'OVERDUE';
+        fineAmt.textContent = '₹'+loan.fine.toFixed(2);
         fineAmt.style.color = '#b91c1c';
-        fineDetail.textContent = 'Overdue Fine: 12 days × ₹2.00/day = ₹24.00 due to University Library regulations.';
+        fineDetail.textContent = 'Sample fine from the local circulation record.';
         upiArea.style.display = 'block';
       } else {
         fineBadge.style.background = '#dcfce7';
         fineBadge.style.color = '#15803d';
-        fineBadge.textContent = '✔ ON-TIME RETURN — ZERO OVERDUE FINE';
+        fineBadge.textContent = loan?'No pending fine':'No current loans';
         fineAmt.textContent = '₹0.00';
         fineAmt.style.color = '#0f172a';
-        fineDetail.textContent = 'The book was returned within the 14-day loan window. No fine is applicable.';
+        fineDetail.textContent = loan?'No fine is applicable.':'';
         upiArea.style.display = 'none';
       }
     }
@@ -608,7 +617,11 @@
     }
 
     function confirmBookReturn() {
-      alert("✅ Return Registered!\nBook checked back into Central Library Catalog.\nStudent circulation ledger updated.");
+      const id=document.getElementById('returnBookSelect').value;
+      if(!id)return;
+      CHMStore.returnLibraryBook(id);
+      refreshLoans();
+      alert('Book returned to the local demo library.');
     }
 
     function highlightShelf(type) {

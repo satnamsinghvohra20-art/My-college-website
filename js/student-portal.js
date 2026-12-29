@@ -114,10 +114,11 @@
         <span class="ticker-tag ${cat}">${cat.toUpperCase()}</span>
         <span style="font-size: 0.75rem; color: var(--text-muted);">Just Now</span>
       </div>
-      <h4 style="font-size: 1rem; margin-bottom: 0.25rem; color: var(--text-primary);">${title}</h4>
-      <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">${desc}</p>
+      <h4 style="font-size: 1rem; margin-bottom: 0.25rem; color: var(--text-primary);"></h4>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;"></p>
     `;
 
+    item.querySelector("h4").textContent=title; item.querySelector("p").textContent=desc;
     list.prepend(item);
     titleInput.value = '';
     descInput.value = '';
@@ -214,7 +215,7 @@
 
   // 2. Dynamic QR Classroom Projector Simulation
   let qrInterval = null;
-  let checkinCount = 42;
+
 
   window.launchProjectorAttendance = function () {
     const hud = document.getElementById('qr-attendance-hud');
@@ -226,15 +227,12 @@
     if (qrInterval) clearInterval(qrInterval);
 
     function refreshQR() {
-      const qrToken = 'CHM-' + Date.now().toString().slice(-6) + '-' + Math.floor(100 + Math.random() * 900);
-      const tokenDisplay = document.getElementById('live-qr-token');
-      const counterEl = document.getElementById('live-checkin-count');
-
-      if (tokenDisplay) tokenDisplay.textContent = qrToken;
-      if (counterEl) {
-        checkinCount += Math.floor(Math.random() * 2);
-        counterEl.textContent = checkinCount;
-      }
+      const qrToken = 'CHM-DEMO-'+Date.now();
+      document.getElementById('live-qr-token').textContent = qrToken;
+      const code = qrcode(0,'M');
+      code.addData(qrToken);
+      code.make();
+      hud.querySelector('.qr-code-box-live').innerHTML = code.createSvgTag(5,20);
     }
 
     refreshQR();

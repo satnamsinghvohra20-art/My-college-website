@@ -29,6 +29,9 @@
       border-top-color: var(--chm-gold);
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -343,7 +346,7 @@
             Schedule Campus Recruitment Drive 🚀
           </button>
           <div id="rec-success-msg" style="display: none; margin-top: 1rem; color: #15803d; font-size: 0.85rem; font-weight: 700;">
-            ✓ Inquiry registered! The CHM Placement Cell will contact you within 24 hours.
+            Sample enquiry prepared. Contact the placement cell to submit.
           </div>
         </form>
       </div>
@@ -355,8 +358,8 @@
   <script>
     function applyDrive(company, role) {
       const prn = prompt('Enter your 16-digit Student PRN to confirm 1-Click Application for ' + company + ' (' + role + '):', '2024016400329104');
-      if (prn) {
-        alert('✅ Application Confirmed! Your verified profile and semester marks have been submitted directly to ' + company + ' HR portal. Check your student email for the online test link.');
+      if(prn && !/^[0-9]{16}$/.test(prn))return alert("Enter a 16-digit sample PRN."); if (prn) {
+        campusDraft('Placement application',null,company+" · "+role);
       }
     }
 

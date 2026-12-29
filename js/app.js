@@ -45,6 +45,7 @@
 
   /* 1. Theme Toggle (Light / Dark) */
   function initThemeToggle() {
+    if(document.body.dataset.campus) return;
     const btn = document.getElementById('theme-toggle-btn');
     const currentTheme = localStorage.getItem('chm-theme') || 'light';
 
@@ -279,13 +280,14 @@
       }
 
       const token = 'GRV-2026-' + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem("chm-demo-docket",token);
       if (display) {
         display.innerHTML = `
           <div style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 1.25rem; color: #1e3a8a; margin-top: 1rem;">
-            <div style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem;">✅ Grievance Registered Successfully</div>
+            <div style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem;">Sample reference created</div>
             <p style="font-size: 0.88rem; margin-bottom: 0.5rem;">Your Tracking Token is: <strong style="font-family: monospace; font-size: 1.1rem; color: #1d4ed8;">${token}</strong></p>
             <p style="font-size: 0.82rem; color: #3b82f6; margin:0;">
-              This grievance has been encrypted and routed confidentially to the <strong>CHM Grievance Redressal Committee & Principal's Cell</strong>. You will receive an update within 48 business hours.
+              No report was sent. Use the official college reporting channel for genuine complaints.
             </p>
           </div>
         `;
@@ -414,7 +416,7 @@
               ${data.specs.map(s => `<li>✓ <strong style="color: var(--text-primary);">${s}</strong></li>`).join('')}
             </ul>
 
-            <button type="button" onclick="alert('Viewing Virtual 360 tour of ' + '${data.title}')" class="btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">
+            <button type="button" onclick="location.href='pages/campus-tour.html'" class="btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; width: 100%; justify-content: center;">
               🔭 Explore Virtual 360° Panorama
             </button>
           </div>

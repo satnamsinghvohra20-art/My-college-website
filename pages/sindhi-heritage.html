@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sindhi Cultural Heritage, Partition Oral History Archives, Rare Manuscripts and HSNC Board Foundational Legacy - Smt. CHM College Ulhasnagar.">
   <title>Sindhi Cultural Heritage & Partition Archives | Smt. CHM College</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="../css/theme.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -87,6 +87,9 @@
       border: 3px solid #ffffff;
     }
   </style>
+<link rel="stylesheet" href="../css/campus.css">
+<script defer src="../js/campus.js"></script>
+<script defer src="../js/service-actions.js"></script>
 </head>
 <body>
 
@@ -229,7 +232,7 @@
             <span style="font-size: 0.85rem; color: var(--text-muted);">Composed by Hazrat Shah Abdul Latif Bhittai (1689–1752)</span>
           </div>
           <button class="btn btn-secondary" onclick="playManuscriptAudio()" style="font-size: 0.85rem;">
-            🔊 Play Sufi Kafi Chanting
+            🔊 Read excerpt aloud
           </button>
         </div>
 
@@ -407,7 +410,7 @@
         msg.rate = 0.9;
         window.speechSynthesis.speak(msg);
       } else {
-        alert("Playing audio recitation for Shah Jo Risalo Sur Kalyan.");
+        alert("Speech playback is unavailable in this browser.");
       }
     }
 
@@ -421,7 +424,7 @@
 
     function handleFellowshipSubmit(e) {
       e.preventDefault();
-      alert("✅ Application Submitted!\nReference Token: CHM-SIN-FEL-2026-9042\nYour research proposal will be reviewed by the HSNC Board Sindhi Heritage Committee.");
+      campusDraft('Fellowship application',null,'');
       closeFellowshipModal();
     }
 
